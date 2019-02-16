@@ -11,6 +11,5 @@ Table of contents
   - [[SwaggerRequestBodyType]]
   - [[SwaggerRequestHeader]]
 - Configuration
-  - [[Basic configuration]]
   - [[Authentication]]
 - [[Known issues]]
