@@ -122,29 +122,3 @@ Functions you'll need to include the files in your Function and write some lines
 serve them properly. You can find a crude example of this from the test project in this repository, 
 __NSwag.SwaggerGeneration.AzureFunctionsV2.Tests.HttpExtensionsTestApp__.
 
-
-
-
-
-
-
-
-
-Thanks to Microsoft, we have an additional obstacle in our way; setting up the startup code.
-If the Functions discovery worked properly, all we'd have to do is add a class to our project
-that has the startup code, ie. our Swagger Generator configuration. Unfortunately due to a bug
-in the discovery, we can't do that - we actually have to create a second class library where
-we add our startup class because otherwise the Functions runtime won't be able to find it.
-It's a shame but fortunately it's just an extra hurdle that we can jump over... 
-
-So go ahead and create a .NET Standard class library, where you can create a new __Startup__ class.
-We'll need some dependencies brought up, so get the Nuget package `Microsoft.Azure.WebJobs.Host.Storage`, 
-that should be enough. Finally, paste the following code in your startup class:
-
-```C#
-
-```
-
-__Now, make sure you add this new class library as a reference to your Function App!__
-Ok,
-
