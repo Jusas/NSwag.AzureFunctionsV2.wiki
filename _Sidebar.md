@@ -2,14 +2,14 @@ Table of contents
 
 - [[Overview]]
 - [[Basic usage]]
-- [[Basic usage with AzureFunctionsV2.HttpExtensions]]
+- [[Basic usage with HttpExtensions]]
 - Annotation attributes
-  - [[SwaggerAuthorizeAttribute]]
-  - [[SwaggerFormDataAttribute]]
-  - [[SwaggerFormDataFileAttribute]]
-  - [[SwaggerQueryParameterAttribute]]
-  - [[SwaggerRequestBodyTypeAttribute]]
-  - [[SwaggerRequestHeaderAttribute]]
+  - [[SwaggerAuthorize]]
+  - [[SwaggerFormData]]
+  - [[SwaggerFormDataFile]]
+  - [[SwaggerQueryParameter]]
+  - [[SwaggerRequestBodyType]]
+  - [[SwaggerRequestHeader]]
 - Configuration
   - [[Basic configuration]]
   - [[Authentication]]
