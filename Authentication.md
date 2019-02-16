@@ -30,7 +30,7 @@ public static async Task<IActionResult> GetSecrets(
 }
 ```
 
-Configuring the HttpExtensions is out of the scope here, but let's look at what kind
+Configuring the HttpExtensions is out of the scope here (see its documentation in its own [wiki](https://github.com/Jusas/AzureFunctionsV2.HttpExtensions/wiki/Authentication-and-authorization)), but let's look at what kind
 of configuration is required for the Swagger Generator to output correct stuff.
 
 In this example we're putting the configuration into a static class in the Startup
