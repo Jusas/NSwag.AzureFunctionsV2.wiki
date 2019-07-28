@@ -14,6 +14,7 @@ NSwag basic annotations apply, as long as we're speaking of method level annotat
 [SwaggerTag]
 [SwaggerIgnore]
 [SwaggerDefaultResponse]
+[OpenApiIgnore]
 ```
 
 Pretty simple stuff.

@@ -35,14 +35,17 @@ of configuration is required for the Swagger Generator to output correct stuff.
 
 In this example we're putting the configuration into a static class in the Startup
 project, simply to keep the Function itself clean. This covers three types of
-different authorization methods (quite unusual for a single API). Here's what we've got:
+different authorization methods (quite unusual for a single API). 
+**Note: this example is for NSwag v13. The older v12 has a bit different namespaces and some classes are named differently.**
+
+So here's what we've got:
 
 ```C#
 using System.Collections.Generic;
 using NSwag;
 using NSwag.SwaggerGeneration.AzureFunctionsV2;
 using NSwag.SwaggerGeneration.AzureFunctionsV2.Processors;
-using NSwag.SwaggerGeneration.Processors.Security;
+using NSwag.Generation.Processors.Security;
 
 namespace HttpExtensionsExamples.Startup
 {
@@ -59,40 +62,37 @@ namespace HttpExtensionsExamples.Startup
             var settings = new AzureFunctionsV2ToSwaggerGeneratorSettings();
             SwaggerGeneratorSettings = settings;
 
+            // The SecurityDefinitionAppender constructor is not actually obsolete, see
+            // https://github.com/RicoSuter/NSwag/pull/2305
+			
             settings.OperationProcessors.Add(new OperationSecurityProcessor("Basic",
-                SwaggerSecuritySchemeType.Basic));
-            settings.DocumentProcessors.Add(new SecurityDefinitionAppender("Basic", new SwaggerSecurityScheme()
+                OpenApiSecuritySchemeType.Basic));
+            settings.DocumentProcessors.Add(new SecurityDefinitionAppender("Basic", new OpenApiSecurityScheme()
             {
-                Type = SwaggerSecuritySchemeType.Basic,
+                Type = OpenApiSecuritySchemeType.Basic,
                 Scheme = "Basic",
                 Description = "Basic auth"
             }));
 
             settings.OperationProcessors.Add(new OperationSecurityProcessor("ApiKey",
-                SwaggerSecuritySchemeType.ApiKey, SwaggerSecurityApiKeyLocation.Header));
-            settings.DocumentProcessors.Add(new SecurityDefinitionAppender("ApiKey", new SwaggerSecurityScheme()
+                OpenApiSecuritySchemeType.ApiKey, OpenApiSecurityApiKeyLocation.Header));
+            settings.DocumentProcessors.Add(new SecurityDefinitionAppender("ApiKey", new OpenApiSecurityScheme()
             {
-                Type = SwaggerSecuritySchemeType.ApiKey,
+                Type = OpenApiSecuritySchemeType.ApiKey,
                 Name = "x-apikey",
-                In = SwaggerSecurityApiKeyLocation.Header
+                In = OpenApiSecurityApiKeyLocation.Header
             }));
 
+            var scopes = new List<string>() {"openid", "profile", "name"};
             settings.OperationProcessors.Add(new OperationSecurityProcessor("Bearer",
-                SwaggerSecuritySchemeType.OpenIdConnect));
-            settings.DocumentProcessors.Add(new SecurityDefinitionAppender("Bearer", new SwaggerSecurityScheme()
+                OpenApiSecuritySchemeType.OpenIdConnect));
+            settings.DocumentProcessors.Add(new SecurityDefinitionAppender("Bearer", scopes, new OpenApiSecurityScheme()
             {
-                Type = SwaggerSecuritySchemeType.OAuth2,
-                Flow = SwaggerOAuth2Flow.Implicit,
-                Flows = new OpenApiOAuthFlows()
-                {
-                    Implicit = new OpenApiOAuthFlow()
-                    {
-                        AuthorizationUrl = "https://jusas-tests.eu.auth0.com/authorize",
-                        Scopes = new Dictionary<string, string>()
-                            {{"openid", "openid"}, {"profile", "profile"}, {"name", "name"}},
-                        TokenUrl = "https://jusas-tests.eu.auth0.com/oauth/token"
-                    }
-                },
+                Type = OpenApiSecuritySchemeType.OAuth2,
+                Flow = OpenApiOAuth2Flow.Implicit,
+                AuthorizationUrl = "https://jusas-tests.eu.auth0.com/authorize",
+                Scopes = scopes.ToDictionary(x => x, x => x),
+                TokenUrl = "https://jusas-tests.eu.auth0.com/oauth/token",
                 Description = "Token"
             }));
         }
